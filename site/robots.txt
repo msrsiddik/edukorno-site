@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edukorno.top/sitemap.xml
