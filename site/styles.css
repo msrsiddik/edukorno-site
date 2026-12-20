@@ -26,6 +26,7 @@
   --header-bg:rgba(255,255,255,.86);
   --hero-glow:#EEF0FA;
   --shadow:0 2px 6px rgba(30,42,94,.12),0 14px 32px -16px rgba(30,42,94,.35);
+  --logo-tile:transparent; --phone-bezel:#1A1C2B; --phone-ring:transparent;
 
   --wrap:1160px;
   --gutter:clamp(20px,4vw,40px);
@@ -48,6 +49,7 @@
     --header-bg:rgba(14,17,34,.85);
     --hero-glow:#1A2045;
     --shadow:0 2px 6px rgba(0,0,0,.3),0 14px 32px -16px rgba(0,0,0,.6);
+    --logo-tile:#F3F4FA; --phone-bezel:#4A527C; --phone-ring:rgba(185,195,255,.35);
     color-scheme:dark;
   }
 }
@@ -64,6 +66,7 @@
   --header-bg:rgba(14,17,34,.85);
   --hero-glow:#1A2045;
   --shadow:0 2px 6px rgba(0,0,0,.3),0 14px 32px -16px rgba(0,0,0,.6);
+  --logo-tile:#F3F4FA; --phone-bezel:#4A527C; --phone-ring:rgba(185,195,255,.35);
   color-scheme:dark;
 }
 
@@ -105,7 +108,7 @@ html{scrollbar-color:var(--line-strong) transparent}
 .top.is-scrolled{border-bottom-color:var(--line)}
 .top-row{display:flex;align-items:center;gap:20px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--heading);font-weight:700;font-size:1.25rem;margin-right:auto}
-.brand img{width:36px;height:auto}
+.brand img{width:32px;height:auto;padding:4px;box-sizing:content-box;border-radius:10px;background:var(--logo-tile)}
 .top-nav{display:flex;gap:2px}
 .top-nav a{color:var(--ink-muted);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:999px;font-size:.98rem}
 .top-nav a:hover{color:var(--ink);background:var(--tint)}
@@ -143,7 +146,7 @@ h1{font-size:clamp(2.4rem,1.3rem + 4vw,4.25rem);line-height:1.28;font-weight:700
 /* phone mock: always light inside, it is a picture of the app */
 .phone-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
 .phone-wrap figcaption{font-size:.85rem;color:var(--ink-muted)}
-.phone{width:min(100%,330px);aspect-ratio:9/17.5;background:#F3F4FA;color:#1A1C2B;border-radius:44px;border:10px solid #1A1C2B;box-shadow:0 30px 60px -20px rgba(21,28,64,.35),0 12px 24px -12px rgba(21,28,64,.25);overflow:hidden;display:flex;flex-direction:column}
+.phone{width:min(100%,330px);aspect-ratio:9/17.5;background:#F3F4FA;color:#1A1C2B;border-radius:44px;border:10px solid var(--phone-bezel);box-shadow:0 0 0 1px var(--phone-ring),0 30px 60px -20px rgba(21,28,64,.35),0 12px 24px -12px rgba(21,28,64,.25);overflow:hidden;display:flex;flex-direction:column}
 .phone-status{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 6px;background:#1E2A5E;color:#fff;font-size:.8rem;font-weight:600}
 .offline-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px 3px 8px;font-weight:500}
 .phone-head{background:#1E2A5E;color:#fff;padding:6px 18px 16px;display:flex;flex-direction:column}
@@ -188,7 +191,7 @@ h4{font-size:1.08rem}
 .cmp-yes{background:color-mix(in srgb,var(--good-wash) 35%,transparent)}
 .cmp-yes .ic{color:var(--good);margin-top:4px;stroke-width:2.2}
 .cmp-headrow .cmp-us{color:var(--heading);font-size:1rem;gap:8px;background:color-mix(in srgb,var(--good-wash) 35%,transparent)}
-.cmp-us img{width:22px;height:auto}
+.cmp-us img{width:20px;height:auto;padding:2px;box-sizing:content-box;border-radius:6px;background:var(--logo-tile)}
 
 /* features */
 .feat-groups{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
