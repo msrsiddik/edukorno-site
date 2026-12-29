@@ -63,14 +63,14 @@
    
     featTitle: "Read, search and practise",
     featLead: "30 books for class 9–10, and Sahityapath, Sahapath, English for Today and ICT for class 11–12. The pages look exactly like the printed book.",
-    fgBasic: "Books and finding things", planFree: "Free", fgBasicSub: "On Android 8 or later",
+    fgBasic: "Books and finding things", planFree: "Free", fgBasicSub: "Android 8 or later, 4 GB RAM or more",
     f1t: "Read the books", f1d: "The printed pages, on your phone. Open any chapter in one tap.",
     f2t: "Find a word", f2d: "Type a word and see which book and page it's on.",
     f3t: "MCQ practice", f3d: "Questions from the lesson you just read, made from the book's own lines. At the end, see what you got wrong.",
     f4t: "Flashcards", f4d: "Key points on cards, brought back just before you'd forget them.",
     f5t: "Fill in the blanks", f5d: "Turns your reading into blanks so you can test yourself.",
     f6t: "Math practice", f6d: "Problems built by rule. New numbers every time.",
-    f8t: "Text from a photo", f8d: "Take a photo of a book or printed notes and get the text. Fix any mistakes and keep it. Needs a download of about 25 MB the first time.",
+    f8t: "Text from a photo", f8d: "Take a photo of a book or printed notes and get the text. Fix any mistakes and keep it. Needs a small download the first time.",
     fgPro: "Practice and getting ready", fgProSub: "See for yourself how much stuck",
     p4t: "Recite check", p4d: "Say a poem or definition without looking. It shows which words you missed or got wrong.",
     proNote: "<b>If you write about an emergency</b>, the app tries to bring up 999 and other help numbers. But don't wait for an app when you're in danger: call an adult or 999 straight away.",
@@ -87,18 +87,17 @@
     phoneNear: "Closest places in the book",
     phoneP2: "8.4 Making electricity by chemical reaction · page 190",
     phoneP3: "How crystals form · page 103",
-    phTitle: "What runs on your phone",
-    phLead: "Books and practice run fine on ordinary phones. With a bit more RAM, finding things gets better.",
-    thRam: "Phone RAM", thWorks: "What runs", thFeel: "Good to know",
-    t1r: "Any phone", t1w: "Reading, word search, key points, MCQs, cards, blanks, math, the planner, school attendance, results and fees.", t1f: "Type a question and it looks for places in the book by matching words.",
-    t2r: "3 GB or more", t2w: "All of the above, plus finding places by what your question means, and speech-to-text without internet.", t2f: "These need two small one-time downloads: about 165 MB for search and about 30 MB for speech in Bangla.",
-    n1: "Needs Android 8 or later. Finding by meaning and offline speech need a 64-bit phone, which most phones from the last few years are.",
-    n2: "The app is about 80 MB. A book is 10 to 35 MB; all 34 together come to about 700 MB. Download only the ones you need.",
+    phTitle: "What phone you need",
+    phLead: "What it takes to run EduKorno.",
+   
+   
+    n1: "Android 8 or later, and at least 4 GB of RAM.",
+    n2: "You don't need every book. Download only the ones you're studying.",
     n3: "You need internet to sign in the first time and to download; Wi-Fi is best. After that, none for studying.",
     n4: "To see your RAM: Settings › About phone.",
     prTitle: "Price",
     prLead: "Everything for studying in the app today is free. There's nothing to buy.",
-    basicFor: "On any phone with Android 8 or later",
+    basicFor: "Android 8 or later, 4 GB RAM or more",
     bl1: "30 books for class 9–10 and 4 for class 11–12", bl2: "Word search, and the places closest to your question", bl3: "Key points, MCQs, cards, blanks, math, recite check", bl4: "Study planner, page zoom, text from photos",
     basicBtn: "Download and start",
     proPrice: "Coming soon",
@@ -130,7 +129,7 @@
     faqTitle: "Questions people ask",
     q1: "Does it work without internet?", a1: "You need internet to sign in the first time and to download the books. After that, reading, finding things and practice all work offline. New school information (attendance, results, notices) does need internet.",
     q2: "Does the AI write answers for me?", a2: "Not now. We tested it: AI sometimes writes wrong things, and we can't always catch it. So the app shows the closest places in the book and you read the answer there yourself. It may not be in those places; if so, try asking another way.",
-    q3: "My phone doesn't have much RAM. Will it work?", a3: "Yes, on Android 8 or later. Books, practice and word search don't need much RAM. Finding places by the meaning of your question needs 3 GB.",
+    q3: "My phone doesn't have much RAM. Will it work?", a3: "You need at least 4 GB. With less, the app may be slow and some features may not run.",
     q4: "Is it safe to install outside the Play Store?", a4: "A file from edukorno.top is the app we signed ourselves. The phone won't install an update whose signature doesn't match. Don't install a file you got anywhere else.",
     q5: "Are English version books available?", a5: "Bangla version books are available now. Only the class 11–12 ICT book is in English. The app itself can be used in Bangla or English.",
     q6: "Which classes have books?", a6: "30 books for class 9–10. For class 11–12 there are 4 now: Sahityapath, Sahapath, English for Today and ICT.",
@@ -224,27 +223,21 @@
 
   const T = {
     bn: {
-      dlVersion: (v, s) => `ভার্সন ${v} · ${s} · Wi-Fi-তে ডাউনলোড করা ভালো`,
+      dlVersion: (v) => `ভার্সন ${v} · Wi-Fi-তে ডাউনলোড করা ভালো`,
       dlSoon: "প্রথম ভার্সন আসছে",
       dlSoonMeta: "এখনো ডাউনলোডের জন্য তৈরি হয়নি। WhatsApp-এ জানিয়ে রাখলে আসামাত্র খবর দেব।",
       dlError: "নতুন ভার্সন আনা গেল না। ইন্টারনেট দেখে <a href=\"#\" class=\"js-retry\">আবার চেষ্টা করো</a>।",
       dlUnavailable: "ডাউনলোড এখনো চালু হয়নি। একটু পরে <a href=\"#\" class=\"js-retry\">আবার দেখো</a>।",
-      mb: (n) => `${n} MB`,
-      you: (gb) => `এই ফোনে আনুমানিক ${gb} GB বা তার বেশি RAM আছে`,
-      youShort: "তোমার ফোন",
       soon: "আসছে",
       waSoon: "WhatsApp নম্বর আসছে",
       themeDark: "রাতের রং", themeLight: "দিনের রং",
     },
     en: {
-      dlVersion: (v, s) => `Version ${v} · ${s} · Wi-Fi recommended`,
+      dlVersion: (v) => `Version ${v} · Wi-Fi recommended`,
       dlSoon: "First version coming",
       dlSoonMeta: "Not ready to download yet. Message us on WhatsApp and we'll let you know the moment it is.",
       dlError: "Couldn't fetch the latest version. Check your internet and <a href=\"#\" class=\"js-retry\">try again</a>.",
       dlUnavailable: "Download isn't open yet. <a href=\"#\" class=\"js-retry\">Check again</a> a little later.",
-      mb: (n) => `${n} MB`,
-      you: (gb) => `This phone has about ${gb} GB RAM or more`,
-      youShort: "Your phone",
       soon: "coming",
       waSoon: "WhatsApp number coming",
       themeDark: "Dark colours", themeLight: "Light colours",
@@ -291,7 +284,6 @@
     document.getElementById("year").textContent = lang === "bn" ? bnDigits(y) : y;
     renderRelease();
     renderWebLinks();
-    renderDeviceGuess();
     renderWhatsApp();
     renderTheme();
   }
@@ -356,9 +348,8 @@
     }
     if (release.state === "ok") {
       const m = release.manifest;
-      const size = Math.round(m.size / 1048576);
       const v = lang === "bn" ? bnDigits(m.versionName) : m.versionName;
-      meta.textContent = t.dlVersion(v, t.mb(lang === "bn" ? bnDigits(size) : size));
+      meta.textContent = t.dlVersion(v);
       for (const a of [mainBtn, dockBtn, ...document.querySelectorAll(".foot .js-download")]) {
         a.href = m.url;
         a.setAttribute("download", `EduKorno-${m.versionName}.apk`);
@@ -395,24 +386,6 @@
         li.append(em);
       }
       ul.append(li);
-    }
-  }
-
-  // ---- Device RAM hint (Chrome on Android reports a rounded value, capped at 8) ----
-  function renderDeviceGuess() {
-    const box = document.getElementById("device-guess");
-    const mem = navigator.deviceMemory;
-    const android = /Android/i.test(navigator.userAgent);
-    document.querySelectorAll(".tier-row.is-you").forEach((r) => r.classList.remove("is-you"));
-    if (!android || !mem) { box.hidden = true; return; }
-    // Chrome rounds to 2 or 4: only 4 and up is surely 3 GB or more.
-    const tier = mem >= 4 ? 3 : 2;
-    box.textContent = T[lang].you(lang === "bn" ? bnDigits(mem) : mem);
-    box.hidden = false;
-    const row = document.querySelector(`.tier-row[data-ram="${tier}"]`);
-    if (row) {
-      row.classList.add("is-you");
-      row.querySelector(".tier-ram b").dataset.you = T[lang].youShort;
     }
   }
 

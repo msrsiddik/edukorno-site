@@ -244,17 +244,6 @@ h4{font-size:1.08rem}
 .plan-pro{background:var(--btn-bg);color:var(--btn-fg)}
 
 /* phones */
-.device-guess{display:inline-flex;align-items:center;gap:8px;background:var(--good-wash);color:var(--on-good);border-radius:12px;padding:8px 14px;font-weight:600;margin-bottom:20px}
-.tiers{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--raised)}
-.tier-row{display:grid;grid-template-columns:190px minmax(0,1.4fr) minmax(0,1fr);gap:28px;padding:22px 28px;border-top:1px solid var(--line);align-items:start}
-.tier-row:first-child{border-top:0}
-.tier-headrow{background:var(--tint);padding-top:14px;padding-bottom:14px;font-size:.9rem;font-weight:600;color:var(--ink-muted)}
-.tier-ram{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.tier-ram b{font-size:1.25rem;font-weight:700;color:var(--heading);line-height:1.4}
-.tier-row [role=cell]:nth-child(3){color:var(--ink-muted)}
-.tier-best{background:color-mix(in srgb,var(--wash) 30%,transparent)}
-.tier-row.is-you{background:color-mix(in srgb,var(--good-wash) 45%,transparent)}
-.tier-row.is-you .tier-ram b::after{content:attr(data-you);display:block;font-size:.87rem;font-weight:600;color:var(--good)}
 .needs{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}
 .needs li{display:flex;gap:10px;color:var(--ink-muted);font-size:1rem}
 .needs .ic{color:var(--good);margin-top:5px}
@@ -355,7 +344,6 @@ h4{font-size:1.08rem}
   .hero-grid{grid-template-columns:1fr}
   .feat-groups,.faq-grid,.protect{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
-  .tier-row{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}
   .foot-grid{grid-template-columns:1fr 1fr}
   .foot-brand{grid-column:1/-1}
 }
@@ -374,9 +362,6 @@ h4{font-size:1.08rem}
   .feat-group:first-child .features p{font-size:.92rem}
   .feat-pro{padding:22px 20px}
   .roles,.steps{gap:28px}
-  .tier-headrow{display:none!important}
-  .tier-row{grid-template-columns:1fr;gap:6px;padding:20px}
-  .tier-ram{flex-direction:row;align-items:center;gap:10px}
   .soon-block{grid-template-columns:1fr;padding:24px}
   .protect{padding:24px 20px}
   .plan{padding:24px}
