@@ -53,6 +53,7 @@
     chip1: "Key points", chip2: "MCQs", chip3: "Cards",
     askBar: "Type a question",
     phoneCaption: "Sample screen",
+    qzTitle: "Try a few right here", qzLead: "Five MCQs, all from lines in the class 9–10 textbooks. Questions come the same way in the app.",
     demoPick: "Pick a subject for the sample",
    
    
@@ -288,6 +289,7 @@
     renderWhatsApp();
     renderTheme();
     renderDemo();
+    renderQuiz();
   }
 
   // ---- Sample phone: real questions, with the places the app found ----
@@ -394,6 +396,71 @@
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { demoSeen = e.isIntersecting; }, { threshold: 0.4 }).observe(demoEl);
   setInterval(() => { if (demoAuto && demoSeen && !demoHeld && !document.hidden) showDemo((demoAt + 1) % DEMO.length); }, 7000);
   setInterval(renderClock, 10000);
+
+  // ---- Quiz: lines and pages read against the printed 2026 books, like DEMO ----
+  const QUIZ = [
+    { ok: 1,
+      bn: { q: "“দুইটি কোণের পরিমাপের যোগফল ____ হলে কোণ দুইটি পরস্পর সম্পূরক কোণ।” শূন্যস্থানে কোনটি বসবে?", o: ["এক সমকোণ", "দুই সমকোণ", "তিন সমকোণ", "চার সমকোণ"], at: "গণিত, পৃষ্ঠা\u00a0১২০" },
+      en: { q: "“Two angles are supplementary if their measures add up to ____.” Which one fits?", o: ["one right angle", "two right angles", "three right angles", "four right angles"], at: "Mathematics, page\u00a0120" } },
+    { ok: 2,
+      bn: { q: "“মুজিবনগর সরকার শপথ গ্রহণ করে ১৯৭১ সালের ____।” শূন্যস্থানে কোনটি বসবে?", o: ["২৬শে মার্চ", "১০ই এপ্রিল", "১৭ই এপ্রিল", "১৬ই ডিসেম্বর"], at: "বাংলাদেশ ও বিশ্বপরিচয়, পৃষ্ঠা\u00a0১৭" },
+      en: { q: "“The Mujibnagar government took its oath on ____ 1971.” Which one fits?", o: ["26 March", "10 April", "17 April", "16 December"], at: "Bangladesh and Global Studies, page\u00a017" } },
+    { ok: 0,
+      bn: { q: "“ভিটামিন সি-এর রাসায়নিক নাম ____।” শূন্যস্থানে কোনটি বসবে?", o: ["এসকরবিক এসিড", "সাইট্রিক এসিড", "ল্যাকটিক এসিড", "এসিটিক এসিড"], at: "গার্হস্থ্যবিজ্ঞান, পৃষ্ঠা\u00a0১০২" },
+      en: { q: "“The chemical name of vitamin C is ____.” Which one fits?", o: ["ascorbic acid", "citric acid", "lactic acid", "acetic acid"], at: "Home Science, page\u00a0102" } },
+    { ok: 3,
+      bn: { q: "“এই প্লেটসমূহের সঞ্চালন প্রধানত ____ ঘটিয়ে থাকে।” শূন্যস্থানে কোনটি বসবে?", o: ["খরা", "জোয়ার-ভাটা", "ঘূর্ণিঝড়", "ভূমিকম্প"], at: "ভূগোল ও পরিবেশ, পৃষ্ঠা\u00a0৫৩" },
+      en: { q: "“It is mainly the movement of these plates that causes ____.” Which one fits?", o: ["droughts", "tides", "cyclones", "earthquakes"], at: "Geography and Environment, page\u00a053" } },
+    { ok: 1,
+      bn: { q: "“সকল ধাতুই বিদ্যুৎ ____।” শূন্যস্থানে কোনটি বসবে?", o: ["কুপরিবাহী", "সুপরিবাহী", "অর্ধপরিবাহী", "অপরিবাহী"], at: "রসায়ন, পৃষ্ঠা\u00a0১০৫" },
+      en: { q: "“All metals are ____ of electricity.” Which one fits?", o: ["poor conductors", "good conductors", "semiconductors", "insulators"], at: "Chemistry, page\u00a0105" } },
+  ];
+  const QT = {
+    bn: { letters: ["ক", "খ", "গ", "ঘ"], count: (i, n) => `প্রশ্ন ${bnDigits(i)}/${bnDigits(n)}`, right: "ঠিক হয়েছে", wrong: "এবার হয়নি", mine: "তোমার উত্তর", ans: "সঠিক", at: (a) => `বইয়ে আছে: ${a}`, next: "পরের প্রশ্ন", see: "কত হলো দেখো", again: "আবার করো",
+      done: (r, n) => `${bnDigits(n)}টার মধ্যে ${bnDigits(r)}টা ঠিক`, all: "দারুণ, সব কটা ঠিক!", some: "ভুল হলে সমস্যা নেই। অ্যাপে ভুলগুলো জমা থাকে, পরে আবার করে ঠিক করে নিতে পারবে।" },
+    en: { letters: ["A", "B", "C", "D"], count: (i, n) => `Question ${i} of ${n}`, right: "That's right", wrong: "Not this time", mine: "Your answer", ans: "Correct", at: (a) => `In the book: ${a}`, next: "Next question", see: "See your score", again: "Try again",
+      done: (r, n) => `${r} of ${n} right`, all: "Great, you got them all!", some: "Mistakes are fine. The app keeps them, so you can try them again later." },
+  };
+  const qz = (k) => document.querySelector(".js-qz-" + k);
+  let quizAt = 0, quizPicks = [];
+  function renderQuiz() {
+    const t = QT[lang], n = QUIZ.length, end = quizAt === n;
+    const say = qz("say"), opts = qz("opts"), next = qz("next");
+    document.querySelector(".js-quiz").hidden = false;
+    opts.replaceChildren();
+    opts.hidden = end;
+    qz("count").hidden = end;
+    qz("q").parentElement.classList.toggle("is-end", end);
+    if (end) {
+      const r = QUIZ.filter((x, i) => quizPicks[i] === x.ok).length;
+      qz("q").textContent = t.done(r, n);
+      say.innerHTML = `<p>${r === n ? t.all : t.some}</p>`;
+      next.textContent = t.again;
+      next.hidden = false;
+      return;
+    }
+    const x = QUIZ[quizAt], d = x[lang], pick = quizPicks[quizAt], told = pick !== undefined;
+    qz("count").textContent = t.count(quizAt + 1, n);
+    qz("q").textContent = d.q;
+    d.o.forEach((o, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const right = told && i === x.ok, wrong = told && i === pick && i !== x.ok;
+      b.className = right ? "is-right" : wrong ? "is-wrong" : "";
+      b.disabled = told;
+      b.innerHTML = `<i aria-hidden="true">${right || wrong ? `<svg class="ic"><use href="#i-${right ? "check" : "x"}"/></svg>` : t.letters[i]}</i><span>${o}</span>${right ? `<small>${t.ans}</small>` : wrong ? `<small>${t.mine}</small>` : ""}`;
+      b.addEventListener("click", () => { quizPicks[quizAt] = i; renderQuiz(); next.focus({ preventScroll: true }); });
+      opts.append(b);
+    });
+    say.innerHTML = told ? `<b>${pick === x.ok ? t.right : t.wrong}</b><p>${t.at(d.at)}</p>` : "";
+    next.textContent = quizAt === n - 1 ? t.see : t.next;
+    next.hidden = !told;
+  }
+  qz("next").addEventListener("click", () => {
+    if (quizAt === QUIZ.length) { quizAt = 0; quizPicks = []; } else quizAt++;
+    renderQuiz();
+    qz("q").focus({ preventScroll: true });
+  });
 
   document.getElementById("lang-toggle").addEventListener("click", () => {
     lang = lang === "en" ? "bn" : "en";

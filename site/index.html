@@ -198,6 +198,19 @@
 <div class="m-head"><b class="m-title" data-i18n="mlT">পরিকল্পনা</b><i class="m-stitch"></i></div><div class="m-body"><div class="m-days"><span><span data-i18n="mdS">শ</span></span><span><span data-i18n="mdR">র</span></span><span class="on"><span data-i18n="mdM">সো</span></span><span><span data-i18n="mdT">ম</span></span><span><span data-i18n="mdB">বু</span></span></div><b data-i18n="mlD">আজ</b><ul class="m-list"><li class="done"><i><svg class="ic"><use href="#i-check"/></svg></i><span data-i18n="ml1">রসায়ন পড়া</span></li><li><i></i><span data-i18n="ml2">অর্থনীতির কার্ড</span></li><li><i></i><span data-i18n="ml3">গণিত পরীক্ষা</span></li></ul><span class="m-btn" data-i18n="mlB">কাজ যোগ করো</span></div>
       </div></div><figcaption data-i18n="sh4">কবে কী পড়বে, লিখে রাখো</figcaption></figure>
     </div>
+    <div class="quiz js-quiz" hidden>
+      <div class="quiz-side">
+        <h3 data-i18n="qzTitle">এখানেই একটু করে দেখো</h3>
+        <p data-i18n="qzLead">পাঁচটা MCQ, সবগুলো নবম-দশমের বইয়ের লাইন থেকে। অ্যাপেও প্রশ্ন এভাবেই আসে।</p>
+      </div>
+      <div class="quiz-card">
+        <p class="quiz-count js-qz-count"></p>
+        <p class="quiz-q js-qz-q" id="quiz-q" tabindex="-1"></p>
+        <div class="quiz-opts js-qz-opts" role="group" aria-labelledby="quiz-q"></div>
+        <div class="quiz-say js-qz-say" aria-live="polite"></div>
+        <button class="btn btn-primary js-qz-next" type="button" hidden></button>
+      </div>
+    </div>
   </div>
 </section>
 
