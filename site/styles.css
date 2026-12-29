@@ -399,3 +399,14 @@ h4{font-size:1.08rem}
 /* sample phone: the places found in the book */
 .near{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600;color:#594550}
 .near-more{font-size:.86rem;color:#594550;border:1px solid #D9C3C4;border-radius:12px;padding:8px 12px}
+
+/* sample phone: other questions, by themselves or by choice */
+.phone-body>*{transition:opacity .25s var(--ease)}
+.phone.is-swap .phone-title,.phone.is-swap .phone-sub,.phone.is-swap .phone-body>:not(.ask-bar,.chips,.near){opacity:0}
+.phone-title,.phone-sub{transition:opacity .25s var(--ease)}
+.demo-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:430px;margin-top:4px}
+.demo-tabs button{font:inherit;font-size:.95rem;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.demo-tabs button:hover{border-color:var(--accent)}
+.demo-tabs button[aria-pressed="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.phone-wrap figcaption{display:flex;align-items:center;gap:6px}
+.demo-pause{font:inherit;color:var(--accent);background:none;border:0;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}

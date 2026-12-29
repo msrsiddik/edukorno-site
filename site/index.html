@@ -134,21 +134,21 @@
     <figure class="phone-wrap">
       <div class="phone" role="img" aria-label="নমুনা: রসায়ন বইয়ে প্রশ্নের কাছাকাছি জায়গা দেখাচ্ছে, পৃষ্ঠা নম্বরসহ" data-i18n-aria="phoneAria">
         <div class="phone-status" aria-hidden="true">
-          <span data-i18n="phoneTime">১০:৪০</span>
+          <span class="js-d-time" data-i18n="phoneTime">১০:৪০</span>
         </div>
         <div class="phone-head" aria-hidden="true">
-          <span class="phone-title" data-i18n="phoneTitle">রসায়ন</span>
-          <span class="phone-sub" data-i18n="phoneSub">ক্লাস ৯-১০ · অধ্যায় ৫</span>
+          <span class="phone-title js-d-book" data-i18n="phoneTitle">রসায়ন</span>
+          <span class="phone-sub js-d-sub" data-i18n="phoneSub">ক্লাস ৯-১০ · অধ্যায় ৫</span>
         </div>
         <div class="phone-body" aria-hidden="true">
-          <p class="msg msg-q" data-i18n="phoneQ">ধাতুর ভেতর দিয়ে বিদ্যুৎ চলে কেন?</p>
+          <p class="msg msg-q js-d-q" data-i18n="phoneQ">ধাতুর ভেতর দিয়ে বিদ্যুৎ চলে কেন?</p>
           <p class="near"><svg class="ic ic-xs"><use href="#i-book"/></svg><span data-i18n="phoneNear">বইয়ের কাছাকাছি জায়গা</span></p>
           <div class="page">
-            <p class="page-no"><span data-i18n="pageHead">ধাতুর বিদ্যুৎ পরিবাহিতা</span><span data-i18n="pageNo">পৃষ্ঠা ১০৫</span></p>
-            <p data-i18n="pageText">সকল ধাতুই বিদ্যুৎ সুপরিবাহী। <mark>ধাতুর স্ফটিকে মুক্তভাবে বিচরণশীল ইলেকট্রনগুলো বিদ্যুৎ পরিবহণের কাজটি করে থাকে।</mark></p>
+            <p class="page-no"><span class="js-d-head" data-i18n="pageHead">ধাতুর বিদ্যুৎ পরিবাহিতা</span><span class="js-d-page" data-i18n="pageNo">পৃষ্ঠা ১০৫</span></p>
+            <p class="js-d-text" data-i18n="pageText">সকল ধাতুই বিদ্যুৎ সুপরিবাহী। <mark>ধাতুর স্ফটিকে মুক্তভাবে বিচরণশীল ইলেকট্রনগুলো বিদ্যুৎ পরিবহণের কাজটি করে থাকে।</mark></p>
           </div>
-          <p class="near-more" data-i18n="phoneP2">৮.৪ রাসায়নিক বিক্রিয়ার মাধ্যমে বিদ্যুৎ উৎপাদন · পৃষ্ঠা ১৯০</p>
-          <p class="near-more" data-i18n="phoneP3">কেলাস গঠন · পৃষ্ঠা ১০৩</p>
+          <p class="near-more js-d-p2" data-i18n="phoneP2">৮.৪ রাসায়নিক বিক্রিয়ার মাধ্যমে বিদ্যুৎ উৎপাদন · পৃষ্ঠা ১৯০</p>
+          <p class="near-more js-d-p3" data-i18n="phoneP3">কেলাস গঠন · পৃষ্ঠা ১০৩</p>
           <div class="chips">
             <span data-i18n="chip1">মূল কথা</span>
             <span data-i18n="chip2">MCQ দাও</span>
@@ -157,7 +157,8 @@
           <div class="ask-bar"><span data-i18n="askBar">প্রশ্ন লেখো</span></div>
         </div>
       </div>
-      <figcaption data-i18n="phoneCaption">নমুনা স্ক্রিন</figcaption>
+      <div class="demo-tabs js-demo-tabs" role="group" aria-label="নমুনার বিষয় বাছো" data-i18n-aria="demoPick" hidden></div>
+      <figcaption><span data-i18n="phoneCaption">নমুনা স্ক্রিন</span><button class="demo-pause js-demo-pause" type="button" hidden></button></figcaption>
     </figure>
   </div>
 </section>

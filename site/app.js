@@ -53,6 +53,7 @@
     chip1: "Key points", chip2: "MCQs", chip3: "Cards",
     askBar: "Type a question",
     phoneCaption: "Sample screen",
+    demoPick: "Pick a subject for the sample",
    
    
    
@@ -286,7 +287,113 @@
     renderWebLinks();
     renderWhatsApp();
     renderTheme();
+    renderDemo();
   }
+
+  // ---- Sample phone: real questions, with the places the app found ----
+  // Sentences and page numbers were read against the printed 2026 books (class 9-10).
+  // When a book's edition changes in the app, check them again.
+  const DEMO = [
+    {
+      bn: { tab: "রসায়ন", book: "রসায়ন", sub: "ক্লাস ৯-১০ · অধ্যায় ৫", q: "ধাতুর ভেতর দিয়ে বিদ্যুৎ চলে কেন?",
+        head: "ধাতুর বিদ্যুৎ পরিবাহিতা", page: "পৃষ্ঠা ১০৫",
+        text: "সকল ধাতুই বিদ্যুৎ সুপরিবাহী। <mark>ধাতুর স্ফটিকে মুক্তভাবে বিচরণশীল ইলেকট্রনগুলো বিদ্যুৎ পরিবহণের কাজটি করে থাকে।</mark>",
+        more: ["৮.৪ রাসায়নিক বিক্রিয়ার মাধ্যমে বিদ্যুৎ উৎপাদন · পৃষ্ঠা ১৯০", "কেলাস গঠন · পৃষ্ঠা ১০৩"] },
+      en: { tab: "Chemistry", book: "Chemistry", sub: "Class 9–10 · Chapter 5", q: "Why does electricity flow through metal?",
+        head: "How metals conduct electricity", page: "Page 105",
+        text: "All metals conduct electricity well. <mark>The electrons that move freely in a metal's crystal carry the current.</mark>",
+        more: ["8.4 Making electricity by chemical reaction · page 190", "How crystals form · page 103"] },
+    },
+    {
+      bn: { tab: "ভূগোল", book: "ভূগোল ও পরিবেশ", sub: "ক্লাস ৯-১০ · অধ্যায় ৪", q: "bhumikompo hoyar main karon ta ki?",
+        head: "ভূমিকম্প", page: "পৃষ্ঠা ৫৩",
+        text: "পৃথিবীর উপরিভাগ কতকগুলো ফলক/প্লেট দ্বারা গঠিত। <mark>এই প্লেটসমূহের সঞ্চালন প্রধানত ভূমিকম্প ঘটিয়ে থাকে।</mark>",
+        more: ["বাংলাদেশ ও বিশ্বপরিচয়: ভূমিকম্পের ধারণা · পৃষ্ঠা ৫৪", "বাংলাদেশে ভূমিকম্পের কারণ · পৃষ্ঠা ৫৭"] },
+      en: { tab: "Geography", book: "Geography and Environment", sub: "Class 9–10 · Chapter 4", q: "What is the main cause of earthquakes?",
+        head: "Earthquakes", page: "Page 53",
+        text: "The earth's surface is made of a number of plates. <mark>It is mainly the movement of these plates that causes earthquakes.</mark>",
+        more: ["Bangladesh and Global Studies: What an earthquake is · page 54", "Why Bangladesh has earthquakes · page 57"] },
+    },
+    {
+      bn: { tab: "গণিত", book: "গণিত", sub: "ক্লাস ৯-১০ · অধ্যায় ৬", q: "সম্পূরক কোণ কাকে বলে?",
+        head: "সম্পূরক কোণ", page: "পৃষ্ঠা ১২০",
+        text: "<mark>দুইটি কোণের পরিমাপের যোগফল দুই সমকোণ হলে কোণ দুইটি পরস্পর সম্পূরক কোণ।</mark>",
+        more: ["পূরক কোণের ত্রিকোণমিতিক অনুপাত · পৃষ্ঠা ১৮৮", "সন্নিহিত কোণ · পৃষ্ঠা ১১৯"] },
+      en: { tab: "Maths", book: "Mathematics", sub: "Class 9–10 · Chapter 6", q: "What are supplementary angles?",
+        head: "Supplementary angles", page: "Page 120",
+        text: "<mark>Two angles are supplementary if their measures add up to two right angles.</mark>",
+        more: ["Trigonometric ratios of complementary angles · page 188", "Adjacent angles · page 119"] },
+    },
+    {
+      bn: { tab: "ইতিহাস", book: "বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা", sub: "ক্লাস ৯-১০ · অধ্যায় ৭", q: "মধ্যযুগে পূর্ববঙ্গের মানুষের প্রিয় মাছ কী ছিল?",
+        head: "খাদ্যাভ্যাস", page: "পৃষ্ঠা ৮৫",
+        text: "তখন সকল প্রকার মাছ পাওয়া যেত। <mark>পূর্ববঙ্গে ইলিশ ও শুঁটকি মাছ খুব প্রিয় খাবার ছিল।</mark>",
+        more: ["সামাজিক ও সাংস্কৃতিক জীবন · পৃষ্ঠা ৮২", "ধর্মীয় অবস্থা · পৃষ্ঠা ৯১"] },
+      en: { tab: "History", book: "History of Bangladesh and World Civilisation", sub: "Class 9–10 · Chapter 7", q: "What fish did people in medieval East Bengal like best?",
+        head: "Food habits", page: "Page 85",
+        text: "All kinds of fish could be had then. <mark>In East Bengal, hilsa and dried fish were great favourites.</mark>",
+        more: ["Social and cultural life · page 82", "Religious life · page 91"] },
+    },
+    {
+      bn: { tab: "পদার্থ", book: "পদার্থবিজ্ঞান", sub: "ক্লাস ৯-১০ · অধ্যায় ৫", q: "আর্কিমিডিসের নীতিটা সহজ করে বলো তো",
+        head: "আর্কিমিডিসের নীতি এবং প্লবতা", page: "পৃষ্ঠা ১৩৭",
+        text: "নীতিটি সহজ, <mark>কোনো বস্তু তরলে নিমজ্জিত করলে সেটি যে পরিমাণ তরল অপসারণ করে সেইটুকু তরলের সমান ওজন বস্তুটির ওজন থেকে কমে যায়।</mark>",
+        more: ["১.৩ পদার্থবিজ্ঞানের ক্রমবিকাশ · পৃষ্ঠা ৫"] },
+      en: { tab: "Physics", book: "Physics", sub: "Class 9–10 · Chapter 5", q: "Explain Archimedes' principle simply",
+        head: "Archimedes' principle and buoyancy", page: "Page 137",
+        text: "The principle is simple: <mark>an object put in a liquid loses as much weight as the weight of the liquid it pushes aside.</mark>",
+        more: ["1.3 How physics developed · page 5"] },
+    },
+  ];
+  const demoEl = document.querySelector(".phone");
+  const demoTabs = document.querySelector(".js-demo-tabs");
+  const demoPause = document.querySelector(".js-demo-pause");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let demoAt = 0, demoAuto = !calm.matches, demoSeen = true, demoHeld = false;
+
+  function renderClock() {
+    const d = new Date();
+    const s = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")}`;
+    demoEl.querySelector(".js-d-time").textContent = lang === "bn" ? bnDigits(s) : s;
+  }
+  function renderDemo() {
+    const d = DEMO[demoAt][lang];
+    const put = (k, v) => { demoEl.querySelector(".js-d-" + k).innerHTML = v; };
+    put("book", d.book); put("sub", d.sub); put("q", d.q); put("head", d.head); put("page", d.page); put("text", d.text);
+    ["p2", "p3"].forEach((k, i) => {
+      const p = demoEl.querySelector(".js-d-" + k);
+      p.hidden = !d.more[i];
+      p.textContent = d.more[i] || "";
+    });
+    demoEl.setAttribute("aria-label", lang === "bn" ? `নমুনা। প্রশ্ন: ${d.q} বইয়ের কাছাকাছি জায়গা: ${d.head}, ${d.page}` : `Sample. Question: ${d.q} Closest place in the book: ${d.head}, ${d.page}`);
+    if (!demoTabs.children.length) DEMO.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.addEventListener("click", () => { demoAuto = false; showDemo(i); });
+      demoTabs.append(b);
+    });
+    DEMO.forEach((x, i) => {
+      demoTabs.children[i].textContent = x[lang].tab;
+      demoTabs.children[i].setAttribute("aria-pressed", String(i === demoAt));
+    });
+    demoTabs.hidden = demoPause.hidden = false;
+    demoPause.textContent = lang === "bn" ? (demoAuto ? "থামাও" : "চালাও") : (demoAuto ? "Pause" : "Play");
+    demoPause.setAttribute("aria-label", lang === "bn" ? (demoAuto ? "নমুনা বদলানো থামাও" : "নমুনা নিজে নিজে বদলাক") : (demoAuto ? "Pause the changing samples" : "Play the changing samples"));
+    renderClock();
+  }
+  function showDemo(i) {
+    demoAt = i;
+    if (calm.matches) return renderDemo();
+    demoEl.classList.add("is-swap");
+    setTimeout(() => { renderDemo(); demoEl.classList.remove("is-swap"); }, 250);
+  }
+  demoPause.addEventListener("click", () => { demoAuto = !demoAuto; renderDemo(); });
+  const demoWrap = document.querySelector(".phone-wrap");
+  demoWrap.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") demoHeld = true; });
+  demoWrap.addEventListener("pointerleave", () => { demoHeld = false; });
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { demoSeen = e.isIntersecting; }, { threshold: 0.4 }).observe(demoEl);
+  setInterval(() => { if (demoAuto && demoSeen && !demoHeld && !document.hidden) showDemo((demoAt + 1) % DEMO.length); }, 7000);
+  setInterval(renderClock, 10000);
 
   document.getElementById("lang-toggle").addEventListener("click", () => {
     lang = lang === "en" ? "bn" : "en";
