@@ -373,3 +373,7 @@ h4{font-size:1.08rem}
 .doc li{margin-top:6px}
 .doc hr{border:0;border-top:1px solid var(--line);margin:56px 0 0}
 .doc .lang-jump{margin-top:16px}
+
+/* sample phone: the places found in the book */
+.near{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600;color:#4C5170}
+.near-more{font-size:.86rem;color:#4C5170;border:1px solid #C9CDDE;border-radius:12px;padding:8px 12px}

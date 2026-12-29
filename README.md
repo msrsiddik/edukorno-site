@@ -6,7 +6,7 @@ The public page at https://edukorno.top. Plain HTML, CSS and JS in `site/`; GitH
 
 - Text: `site/index.html` holds the Bangla; `site/app.js` (`EN`) holds the English for every `data-i18n` key.
 - WhatsApp number and web app links: the settings at the top of `site/app.js`. WhatsApp buttons stay hidden while the number is empty.
-- Launch: `LAUNCH_OPEN` at the top of `site/app.js` is `false` for now. The page shows "coming 1 January 2027" and no download. On launch day set it to `true`: elements marked `js-launch-only` (download buttons, QR, mobile bar) appear, `js-prelaunch` ones (date block, "when is it coming" FAQ) hide, and the release manifest loads.
+- Launch: `LAUNCH_OPEN` at the top of `site/app.js` is `false` for now. The page shows "coming 10 January 2027" and no download. On launch day set it to `true`: elements marked `js-launch-only` (download buttons, QR, mobile bar) appear, `js-prelaunch` ones (date block, "when is it coming" FAQ) hide, and the release manifest loads.
 - Download button: reads the signed envelope at `https://dl.edukorno.top/channels/stable.json` (written by the app repo's release workflow). Before the first release it shows "coming soon".
 
 ## Preview
