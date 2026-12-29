@@ -300,7 +300,7 @@
   function renderTheme() {
     const b = document.getElementById("theme-toggle");
     b.setAttribute("aria-label", isDark() ? T[lang].themeLight : T[lang].themeDark);
-    document.querySelector('meta[name="theme-color"]').content = isDark() ? "#141413" : "#FAF9F5";
+    document.querySelector('meta[name="theme-color"]').content = isDark() ? "#1A1117" : "#FFFDFC";
   }
   document.getElementById("theme-toggle").addEventListener("click", () => {
     root.dataset.theme = isDark() ? "light" : "dark";
