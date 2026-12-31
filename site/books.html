@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কোন বইয়ে কী আছে · EduKorno</title>
+<meta name="description" content="নবম থেকে দ্বাদশের কোন পাঠ্যবইয়ে মূল কথা, কার্ড, পরীক্ষা আর অঙ্ক অনুশীলন আছে, বই ধরে দেখো। সূচিও আছে।">
+<meta name="theme-color" content="#FFFDFC">
+<link rel="canonical" href="https://edukorno.top/books.html">
+<link rel="icon" href="assets/edukorno-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EduKorno">
+<meta property="og:title" content="কোন বইয়ে কী আছে">
+<meta property="og:description" content="নবম থেকে দ্বাদশের কোন পাঠ্যবইয়ে কী কী সুবিধা আছে, বই ধরে দেখো।">
+<meta property="og:image" content="https://edukorno.top/assets/og.png">
+<meta property="og:url" content="https://edukorno.top/books.html">
+<link rel="preload" href="fonts/hind-siliguri-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hind-siliguri-bold.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="books.css">
+<script defer src="terms.js"></script>
+<script defer src="books-data.js"></script>
+<script defer src="books.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-math" viewBox="0 0 24 24"><path d="M5 7h5M7.5 4.5v5M14 7h5M5 17h5M14.5 14.5l4 4M18.5 14.5l-4 4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main" data-t="skip">মূল লেখায় যাও</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="EduKorno"><img src="assets/edukorno-mark.svg" alt="" width="40" height="38"><span>EduKorno</span></a>
+    <nav class="top-nav" aria-label="মেনু" data-t-aria="menu">
+      <a href="./#features" data-t="navFeatures">যা পারবে</a>
+      <a href="./#phones" data-t="navPhones">কেমন ফোন</a>
+      <a href="books.html" aria-current="page" data-t="navBooks">বই</a>
+      <a href="./#price" data-t="navPrice">দাম</a>
+      <a href="./#school" data-t="navSchool">স্কুল</a>
+      <a href="./#faq" data-t="navFaq">প্রশ্ন</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="ডার্ক মোড">
+        <svg class="ic ic-sm ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="ic ic-sm ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="lang" type="button" id="lang-toggle" lang="en">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="bk-hero"><div class="wrap">
+  <h1 data-t="title">কোন বইয়ে কী আছে</h1>
+  <p class="lead" data-t="lead">সব বইয়ে সব সুবিধা নেই। তোমার বইয়ে কোনগুলো আছে, এখানে দেখে নাও।</p>
+</div></section>
+<div class="bk-tools"><div class="wrap">
+  <div class="seg" role="group" aria-label="শ্রেণি ও সাল" data-t-aria="classes"></div>
+  <label class="find"><span class="sr-only" data-t="find">বইয়ের নাম লেখো</span><svg class="ic ic-sm" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off"></label>
+</div></div>
+<section class="bk-main"><div class="wrap">
+  <p class="bk-note" hidden></p>
+  <p class="sr-only" id="n" role="status"></p>
+  <div class="cols"><span class="c-book" data-t="cBook">বই</span><button type="button" class="term" data-term="pages" data-t="pages" aria-expanded="false">পুরো বই পড়া</button><button type="button" class="term" data-term="search" data-t="search" aria-expanded="false">বইয়ে সার্চ</button><button type="button" class="term" data-term="points" data-t="points" aria-expanded="false">মূল কথা</button><button type="button" class="term" data-term="cards" data-t="cards" aria-expanded="false">ফ্ল্যাশকার্ড</button><button type="button" class="term" data-term="test" data-t="test" aria-expanded="false">MCQ পরীক্ষা</button><button type="button" class="term" data-term="sums" data-t="sums" aria-expanded="false">অঙ্ক অনুশীলন</button></div>
+  <div id="books"></div>
+  <noscript><p>বইয়ের তালিকা দেখতে ব্রাউজারে JavaScript চালু করো।</p></noscript>
+</div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-base">
+    <p>© <span id="year">২০২৬</span> EduKorno</p>
+    <p class="foot-legal"><a href="./" data-t="home">মূল পাতা</a><a href="privacy.html" data-t="privacy">গোপনীয়তা</a><a href="terms.html" data-t="terms">ব্যবহারের শর্ত</a></p>
+  </div>
+</footer>
+</body>
+</html>

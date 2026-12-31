@@ -29,7 +29,7 @@
   const EN = {
     skip: "Skip to content",
     navLabel: "Page sections",
-    navFeatures: "Features", navPhones: "Phones", navPrice: "Price", navSchool: "Schools",
+    navFeatures: "Features", navPhones: "Phones", navBooks: "Books", booksLink: "What each book has", navPrice: "Price", navSchool: "Schools",
     navDownload: "Download",
     themeDark: "Dark colours",
     heroTitle1: "From textbook to practice,", heroTitle2: "all in one app.",
@@ -93,14 +93,14 @@
     phLead: "What it takes to run EduKorno.",
    
    
-    n1: "Android 8 or later, and at least 4 GB of RAM.",
+    n1: "Android 8 or later, and at least 4 GB of <button type='button' class='term' data-term='ram' aria-expanded='false'>RAM</button>.",
     n2: "You don't need every book. Download only the ones you're studying.",
     n3: "You need internet to sign in the first time and to download; Wi-Fi is best. After that, none for studying.",
     n4: "To see your RAM: Settings › About phone.",
     prTitle: "Price",
     prLead: "Everything for reading and practice is free today.",
     basicFor: "Android 8 or later, 4 GB RAM or more",
-    bl1: "30 books for class 9–10 and 4 for class 11–12", bl2: "Word search, and the places closest to your question", bl3: "Key points, MCQs, cards, blanks, math, recite check", bl4: "Study planner, page zoom, text from photos",
+    bl1: "30 books for class 9–10 and 4 for class 11–12", bl2: "Word search, and the places closest to your question", bl3: "<button type='button' class='term' data-term='points' aria-expanded='false'>Key points</button>, <button type='button' class='term' data-term='test' aria-expanded='false'>MCQs</button>, <button type='button' class='term' data-term='cards' aria-expanded='false'>cards</button>, <button type='button' class='term' data-term='blanks' aria-expanded='false'>blanks</button>, <button type='button' class='term' data-term='sums' aria-expanded='false'>math</button>, <button type='button' class='term' data-term='recite' aria-expanded='false'>recite check</button>", bl4: "<button type='button' class='term' data-term='routine' aria-expanded='false'>Study planner</button>, page zoom, <button type='button' class='term' data-term='photo' aria-expanded='false'>text from photos</button>",
     basicBtn: "Download and start",
     proPrice: "Coming soon",
     proFor: "On the way, with more to study with",
@@ -117,16 +117,16 @@
     scBtn: "Contact us to start at your institution",
     inTitle: "How to install",
     inLead: "Download the app straight from this site. Your phone may ask for permission while installing; the steps below show what to do.",
-    s1t: "Download", s1d: "Tap the download button on this site. An APK file named “edukorno” lands in your phone's Downloads.",
+    s1t: "Download", s1d: "Tap the download button on this site. An <button type='button' class='term' data-term='apk' aria-expanded='false'>APK file</button> named “edukorno” lands in your phone's Downloads.",
     s2t: "Allow it", s2d: "Open the file. Your phone may say installs from here aren't allowed. If it takes you to Settings, turn on “Allow from this source” and come back.",
     s3t: "Tap Install", s3d: "Your phone may show a warning. Read the part below first.",
     s4t: "Sign in, pick your class", s4d: "Enter your phone number and you'll get a code by SMS. Then pick your class and download the books. It works even if your school doesn't use EduKorno.",
-    ppTitle: "If Play Protect warns you",
+    ppTitle: "If <button type='button' class='term' data-term='protect' aria-expanded='false'>Play Protect</button> warns you",
     ppWhy: "<b>First check that the file came from edukorno.top.</b> If it came from anywhere else, or you're not sure, don't install it and write to us. Google may show this message because it doesn't know new apps from outside the Play Store yet.",
     pp1: "<b>If it says “Unsafe app blocked”:</b> if the file is from edukorno.top, tap “More details”, then “Install anyway”.",
     pp2: "<b>If it asks “Send app for scan?”:</b> tap “Scan app”, so Google can check it.",
     pp3: "<b>If it says the app is harmful:</b> don't install it. Send us a picture of the message on WhatsApp.",
-    ppSafe: "The app and every update are signed with our own key. If an update's signature doesn't match, the phone won't install it. So download only from edukorno.top, nowhere else.",
+    ppSafe: "The app and every update are <button type='button' class='term' data-term='signed' aria-expanded='false'>signed</button> with our own key. If an update's signature doesn't match, the phone won't install it. So download only from edukorno.top, nowhere else.",
     inNote: "When a new version comes out, the app tells you itself. No need to come back here.",
     faqTitle: "Questions people ask",
     q1: "Does it work without internet?", a1: "You need internet to sign in the first time and to download the books. After that, reading, finding things and practice all work offline. New school information (attendance, results, notices) does need internet.",
@@ -227,12 +227,12 @@
     bn: {
       dlVersion: (v) => `ভার্সন ${v} · Wi-Fi-তে ডাউনলোড করা ভালো`,
       dlSoon: "প্রথম ভার্সন আসছে",
-      dlSoonMeta: "এখনো ডাউনলোডের জন্য তৈরি হয়নি। WhatsApp-এ জানিয়ে রাখলে আসামাত্র খবর দেব।",
+      dlSoonMeta: "এখনো ডাউনলোডের জন্য তৈরি হয়নি। WhatsApp-এ জানিয়ে রাখলে আসার সাথে সাথে বলে দেব।",
       dlError: "নতুন ভার্সন আনা গেল না। ইন্টারনেট দেখে <a href=\"#\" class=\"js-retry\">আবার চেষ্টা করো</a>।",
       dlUnavailable: "ডাউনলোড এখনো চালু হয়নি। একটু পরে <a href=\"#\" class=\"js-retry\">আবার দেখো</a>।",
       soon: "আসছে",
       waSoon: "WhatsApp নম্বর আসছে",
-      themeDark: "রাতের রং", themeLight: "দিনের রং",
+      themeDark: "ডার্ক মোড", themeLight: "লাইট মোড",
     },
     en: {
       dlVersion: (v) => `Version ${v} · Wi-Fi recommended`,
@@ -380,7 +380,7 @@
     });
     demoTabs.hidden = demoPause.hidden = false;
     demoPause.textContent = lang === "bn" ? (demoAuto ? "থামাও" : "চালাও") : (demoAuto ? "Pause" : "Play");
-    demoPause.setAttribute("aria-label", lang === "bn" ? (demoAuto ? "নমুনা বদলানো থামাও" : "নমুনা নিজে নিজে বদলাক") : (demoAuto ? "Pause the changing samples" : "Play the changing samples"));
+    demoPause.setAttribute("aria-label", lang === "bn" ? (demoAuto ? "নমুনা থামাও" : "নমুনা নিজে নিজে বদলাক") : (demoAuto ? "Pause the changing samples" : "Play the changing samples"));
     renderClock();
   }
   function showDemo(i) {
