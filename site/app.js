@@ -33,7 +33,7 @@
     navDownload: "Download",
     themeDark: "Dark colours",
     heroTitle1: "From textbook to practice,", heroTitle2: "all in one app.",
-    heroLead: "EduKorno is your study buddy for class 9 to 12. Read your textbooks, type a question to find the place in the book, then see how much you remember with MCQs and cards.",
+    heroLead: "EduKorno is your study buddy for class 9 to 12. Read your textbooks, type a question to find the place in the book, get the lines that matter in one place, and keep going with a study plan.",
     dlLabel: "Download for Android",
     dlChecking: "Checking the latest version…",
     launchLabel: "The Android app is coming", launchDate: "10 January 2027",
@@ -50,10 +50,10 @@
     pageHead: "How metals conduct electricity", pageNo: "Page 105",
     pageText: "All metals conduct electricity well. <mark>The electrons that move freely in a metal's crystal carry the current.</mark>",
     phoneQ: "Why does electricity flow through metal?",
-    chip1: "Key points", chip2: "MCQs", chip3: "Cards",
+    chip1: "Key points", chip2: "See it in the book",
     askBar: "Type a question",
     phoneCaption: "Sample screen",
-    qzTitle: "Try a few right here", qzLead: "Five MCQs from the class 9–10 textbooks. Pick an answer to see if it is right, and which page it is on.",
+    qzTitle: "Try a few right here", qzLead: "Five sums like the ones in math practice. Pick an answer to see if it is right, and how it works out.",
     demoPick: "Pick a subject for the sample",
    
    
@@ -68,10 +68,9 @@
     fgBasic: "Books and finding things", planFree: "Free", fgBasicSub: "Android 8 or later, 4 GB RAM or more",
     f1t: "Read the books", f1d: "The printed pages, on your phone. Open any chapter in one tap.",
     f2t: "Find a word", f2d: "Type a word and see which book and page it's on.",
-    f3t: "MCQ practice", f3d: "Questions from the lesson you just read, made from the book's own lines. At the end, see what you got wrong.",
-    f4t: "Flashcards", f4d: "Key points on cards, brought back just before you'd forget them.",
-    f5t: "Fill in the blanks", f5d: "Turns your reading into blanks so you can test yourself.",
-    f6t: "Math practice", f6d: "Problems built by rule. New numbers every time.",
+    f3t: "Your own notes", f3d: "Make a note by typing, by speaking or from a photo of a printed page. Searching looks through your notes as well as the books.",
+    f4t: "Questions and cards from notes", f4d: "Your own notes turn into questions and cards. What you got wrong is kept, so you can try it again.",
+    f6t: "Math practice", f6d: "Sums built by the rules of the class 9–10 Mathematics book. New numbers every time.",
     f8t: "Text from a photo", f8d: "Take a photo of a book or printed notes and get the text. Fix any mistakes and keep it. Needs a small download the first time.",
     fgPro: "Practice and getting ready", fgProSub: "See for yourself how much stuck",
     p4t: "Recite check", p4d: "Say a poem or definition without looking. It shows which words you missed or got wrong.",
@@ -100,7 +99,7 @@
     prTitle: "Price",
     prLead: "Everything for reading and practice is free today.",
     basicFor: "Android 8 or later, 4 GB RAM or more",
-    bl1: "30 books for class 9–10 and 4 for class 11–12", bl2: "Word search, and the places closest to your question", bl3: "<button type='button' class='term' data-term='points' aria-expanded='false'>Key points</button>, <button type='button' class='term' data-term='test' aria-expanded='false'>MCQs</button>, <button type='button' class='term' data-term='cards' aria-expanded='false'>cards</button>, <button type='button' class='term' data-term='blanks' aria-expanded='false'>blanks</button>, <button type='button' class='term' data-term='sums' aria-expanded='false'>math</button>, <button type='button' class='term' data-term='recite' aria-expanded='false'>recite check</button>", bl4: "<button type='button' class='term' data-term='routine' aria-expanded='false'>Study planner</button>, page zoom, <button type='button' class='term' data-term='photo' aria-expanded='false'>text from photos</button>",
+    bl1: "30 books for class 9–10 and 4 for class 11–12", bl2: "Word search, and the places closest to your question", bl3: "<button type='button' class='term' data-term='points' aria-expanded='false'>Key points</button>, <button type='button' class='term' data-term='sums' aria-expanded='false'>math practice</button>, <button type='button' class='term' data-term='recite' aria-expanded='false'>recite check</button> and your own notes", bl4: "<button type='button' class='term' data-term='routine' aria-expanded='false'>Study planner</button>, page zoom, <button type='button' class='term' data-term='photo' aria-expanded='false'>text from photos</button>",
     basicBtn: "Download and start",
     proPrice: "Coming soon",
     proFor: "On the way, with more to study with",
@@ -146,9 +145,9 @@
     hw2t: "Type a question",
     hw2d: "Stuck? Ask the way you'd ask a friend. It shows which pages of the book to look at.",
     hw3t: "Practise",
-    hw3d: "After reading, try MCQs, cards, blanks or sums and see how much you remember.",
+    hw3d: "After reading, look over the key points, do some sums, or say it from memory and see how much stuck.",
     hw4t: "Go over your mistakes",
-    hw4d: "Getting one wrong is fine. The app keeps it, so you can come back and get it right.",
+    hw4d: "Getting a sum wrong is fine. The app keeps it, so you can come back and get it right.",
                 whyTitle: "Why EduKorno",
     wy1t: "From your own textbook",
     wy1d: "Ask a question and it shows the text of your own textbook, with the page, so you can check it yourself.",
@@ -161,7 +160,7 @@
     r4t: "Institution office",
     r4d: "You can manage admissions, student records, fee accounts, exam results, routines and notices from a computer browser.",
     q9: "What is EduKorno?",
-    a9: "A study app for class 9 to 12, with textbooks, book search, MCQs, cards and a study plan together. If your school uses it, you also see attendance, results and fees.",
+    a9: "A study app for class 9 to 12, with textbooks, book search, key points, math practice and a study plan together. If your school uses it, you also see attendance, results and fees.",
     q10: "Is it free?",
     a10: "Yes, everything in the app now is free. Pro and Max will come later.",
     finTitle: "Learn more easily, your own way.",
@@ -172,21 +171,20 @@
     mhT: "Practice",
     mhA: "Ask about a lesson",
     mhD: "Today",
-    mh1: "12 cards",
-    mh2: "3 questions to redo",
+    mh1: "Chemistry, chapter 5",
+    mh2: "2 sums to redo",
     mhB: "Start",
     mt1: "Key points",
-    mt2: "Cards",
-    mt3: "Test",
+    mt2: "New reading",
     mpT: "Higher maths",
     mpS: "Venn diagram",
     mp1: "Universal set U with set A inside it",
     mp2: "The part outside A is the complement A′",
-    mqQ: "“All metals are ____ of electricity.” Which word fits?",
-    mq1: "poor conductors",
-    mq2: "good conductors",
-    mq3: "semiconductors",
-    mq4: "insulators",
+    mqQ: "Write 0.222… (the 2 repeats) as a fraction.",
+    mq1: "1/5",
+    mq2: "2/9",
+    mq3: "2/11",
+    mq4: "11/50",
     mqR: "That's right",
     mdS: "S",
     mdR: "S",
@@ -196,15 +194,15 @@
     mlT: "Study plan",
     mlD: "Today",
     ml1: "Read chemistry",
-    ml2: "Economics cards",
-    ml3: "Maths test",
+    ml2: "Economics key points",
+    ml3: "Math practice",
     mlB: "Add a task",
     sh1: "See what to study today",
     ma1: "Sample: the practice home with today's work",
     sh2: "Zoom in on small print with two fingers",
     ma2: "Sample: a Venn diagram on a book page, zoomed in",
-    sh3: "MCQs from the lines of your book",
-    ma3: "Sample: an MCQ with the right answer in green",
+    sh3: "Sums with new numbers every time",
+    ma3: "Sample: a sum from math practice with the right answer in green",
     sh4: "Write down what to study and when",
     ma4: "Sample: a day's plan with three tasks",
     heroAdults: "Guardian, teacher or institution? This part is for you",
@@ -276,7 +274,7 @@
       if (n.dataset.i18nAria) n.setAttribute("aria-label", lang === "en" ? EN[n.dataset.i18nAria] : orig.aria);
       if (n.dataset.i18nAlt) n.setAttribute("alt", lang === "en" ? EN[n.dataset.i18nAlt] : orig.alt);
     }
-    document.title = lang === "en" ? "EduKorno · Textbooks, MCQs and a study plan in one app" : bnTitle;
+    document.title = lang === "en" ? "EduKorno · Textbooks, search and a study plan in one app" : bnTitle;
     document.querySelector('meta[name="description"]').content = lang === "en" ? EN.heroLead : bnDesc;
     const btn = document.getElementById("lang-toggle");
     btn.textContent = lang === "en" ? "বাংলা" : "English";
@@ -397,28 +395,28 @@
   setInterval(() => { if (demoAuto && demoSeen && !demoHeld && !document.hidden) showDemo((demoAt + 1) % DEMO.length); }, 7000);
   setInterval(renderClock, 10000);
 
-  // ---- Quiz: lines and pages read against the printed 2026 books, like DEMO ----
+  // ---- Quiz: sums of the kinds math practice in the app makes ----
   const QUIZ = [
-    { ok: 1,
-      bn: { q: "“দুইটি কোণের পরিমাপের যোগফল ____ হলে কোণ দুইটি পরস্পর সম্পূরক কোণ।” শূন্যস্থানে কোনটি বসবে?", o: ["এক সমকোণ", "দুই সমকোণ", "তিন সমকোণ", "চার সমকোণ"], at: "গণিত, পৃষ্ঠা\u00a0১২০" },
-      en: { q: "“Two angles are supplementary if their measures add up to ____.” Which one fits?", o: ["one right angle", "two right angles", "three right angles", "four right angles"], at: "Mathematics, page\u00a0120" } },
     { ok: 2,
-      bn: { q: "“মুজিবনগর সরকার শপথ গ্রহণ করে ১৯৭১ সালের ____।” শূন্যস্থানে কোনটি বসবে?", o: ["২৬শে মার্চ", "১০ই এপ্রিল", "১৭ই এপ্রিল", "১৬ই ডিসেম্বর"], at: "বাংলাদেশ ও বিশ্বপরিচয়, পৃষ্ঠা\u00a0১৭" },
-      en: { q: "“The Mujibnagar government took its oath on ____ 1971.” Which one fits?", o: ["26 March", "10 April", "17 April", "16 December"], at: "Bangladesh and Global Studies, page\u00a017" } },
-    { ok: 0,
-      bn: { q: "“ভিটামিন সি-এর রাসায়নিক নাম ____।” শূন্যস্থানে কোনটি বসবে?", o: ["এসকরবিক এসিড", "সাইট্রিক এসিড", "ল্যাকটিক এসিড", "এসিটিক এসিড"], at: "গার্হস্থ্যবিজ্ঞান, পৃষ্ঠা\u00a0১০২" },
-      en: { q: "“The chemical name of vitamin C is ____.” Which one fits?", o: ["ascorbic acid", "citric acid", "lactic acid", "acetic acid"], at: "Home Science, page\u00a0102" } },
+      bn: { q: "বার্ষিক ৮% সরল মুনাফায় ৫,০০০ টাকার ৩ বছরের মুনাফা কত?", o: ["৪০০ টাকা", "১,০০০ টাকা", "১,২০০ টাকা", "১,৫০০ টাকা"], how: "৫,০০০ × ৮/১০০ × ৩ = ১,২০০ টাকা।" },
+      en: { q: "What is the simple profit on 5,000 taka in 3 years at 8% a year?", o: ["400 taka", "1,000 taka", "1,200 taka", "1,500 taka"], how: "5,000 × 8/100 × 3 = 1,200 taka." } },
     { ok: 3,
-      bn: { q: "“এই প্লেটসমূহের সঞ্চালন প্রধানত ____ ঘটিয়ে থাকে।” শূন্যস্থানে কোনটি বসবে?", o: ["খরা", "জোয়ার-ভাটা", "ঘূর্ণিঝড়", "ভূমিকম্প"], at: "ভূগোল ও পরিবেশ, পৃষ্ঠা\u00a0৫৩" },
-      en: { q: "“It is mainly the movement of these plates that causes ____.” Which one fits?", o: ["droughts", "tides", "cyclones", "earthquakes"], at: "Geography and Environment, page\u00a053" } },
+      bn: { q: "২-এর কোন ঘাত ৩২-এর সমান?", o: ["১৬", "৪", "৬", "৫"], how: "২ × ২ × ২ × ২ × ২ = ৩২, পাঁচটা ২-এর গুণফল।" },
+      en: { q: "Which power of 2 equals 32?", o: ["16", "4", "6", "5"], how: "2 × 2 × 2 × 2 × 2 = 32, five twos multiplied." } },
     { ok: 1,
-      bn: { q: "“সকল ধাতুই বিদ্যুৎ ____।” শূন্যস্থানে কোনটি বসবে?", o: ["কুপরিবাহী", "সুপরিবাহী", "অর্ধপরিবাহী", "অপরিবাহী"], at: "রসায়ন, পৃষ্ঠা\u00a0১০৫" },
-      en: { q: "“All metals are ____ of electricity.” Which one fits?", o: ["poor conductors", "good conductors", "semiconductors", "insulators"], at: "Chemistry, page\u00a0105" } },
+      bn: { q: "৩ + ৭ + ১১ + … সমান্তর ধারাটির ১০ম পদ কত?", o: ["৩৬", "৩৯", "৪০", "৪৩"], how: "প্রথম পদ ৩, সাধারণ অন্তর ৪। ১০ম পদ = ৩ + ৯ × ৪ = ৩৯।" },
+      en: { q: "What is the 10th term of the arithmetic series 3 + 7 + 11 + …?", o: ["36", "39", "40", "43"], how: "The first term is 3 and the common difference 4. The 10th term is 3 + 9 × 4 = 39." } },
+    { ok: 0,
+      bn: { q: "৪, ৭, ৯, ১২, ১৮ সংখ্যাগুলোর গড় কত?", o: ["১০", "৯", "১১", "১২"], how: "যোগফল ৫০, সংখ্যা ৫টি। ৫০ ÷ ৫ = ১০।" },
+      en: { q: "What is the mean of 4, 7, 9, 12 and 18?", o: ["10", "9", "11", "12"], how: "They add up to 50 and there are 5 of them. 50 ÷ 5 = 10." } },
+    { ok: 1,
+      bn: { q: "০.২২২… (শেষে ২ বারবার আসে) কে সাধারণ ভগ্নাংশে প্রকাশ করো।", o: ["১/৫", "২/৯", "২/১১", "১১/৫০"], how: "x = ০.২২২… হলে ১০x − x = ২, তাই x = ২/৯।" },
+      en: { q: "Write 0.222… (the 2 repeats) as a fraction.", o: ["1/5", "2/9", "2/11", "11/50"], how: "If x = 0.222…, then 10x − x = 2, so x = 2/9." } },
   ];
   const QT = {
-    bn: { letters: ["ক", "খ", "গ", "ঘ"], count: (i, n) => `প্রশ্ন ${bnDigits(i)}/${bnDigits(n)}`, right: "ঠিক হয়েছে", wrong: "এবার হয়নি", mine: "তোমার উত্তর", ans: "সঠিক", at: (a) => `বইয়ে আছে: ${a}`, next: "পরের প্রশ্ন", see: "কত হলো দেখো", again: "আবার করো",
+    bn: { letters: ["ক", "খ", "গ", "ঘ"], count: (i, n) => `প্রশ্ন ${bnDigits(i)}/${bnDigits(n)}`, right: "ঠিক হয়েছে", wrong: "এবার হয়নি", mine: "তোমার উত্তর", ans: "সঠিক", next: "পরের প্রশ্ন", see: "কত হলো দেখো", again: "আবার করো",
       done: (r, n) => `${bnDigits(n)}টার মধ্যে ${bnDigits(r)}টা ঠিক`, all: "দারুণ, সব কটা ঠিক!", some: "ভুল হলে সমস্যা নেই। অ্যাপে ভুলগুলো জমা থাকে, পরে আবার করে ঠিক করে নিতে পারবে।" },
-    en: { letters: ["A", "B", "C", "D"], count: (i, n) => `Question ${i} of ${n}`, right: "That's right", wrong: "Not this time", mine: "Your answer", ans: "Correct", at: (a) => `In the book: ${a}`, next: "Next question", see: "See your score", again: "Try again",
+    en: { letters: ["A", "B", "C", "D"], count: (i, n) => `Question ${i} of ${n}`, right: "That's right", wrong: "Not this time", mine: "Your answer", ans: "Correct", next: "Next question", see: "See your score", again: "Try again",
       done: (r, n) => `${r} of ${n} right`, all: "Great, you got them all!", some: "Mistakes are fine. The app keeps them, so you can try them again later." },
   };
   const qz = (k) => document.querySelector(".js-qz-" + k);
@@ -452,7 +450,7 @@
       b.addEventListener("click", () => { quizPicks[quizAt] = i; renderQuiz(); next.focus({ preventScroll: true }); });
       opts.append(b);
     });
-    say.innerHTML = told ? `<b>${pick === x.ok ? t.right : t.wrong}</b><p>${t.at(d.at)}</p>` : "";
+    say.innerHTML = told ? `<b>${pick === x.ok ? t.right : t.wrong}</b><p>${d.how}</p>` : "";
     next.textContent = quizAt === n - 1 ? t.see : t.next;
     next.hidden = !told;
   }
