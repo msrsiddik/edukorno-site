@@ -19,6 +19,9 @@ ENGLISH = {
     "sahapath": "Bangla Supplementary Reader (Sahapath)", "ict": "Information and Communication Technology",
     "bangladesh-global-studies": "Bangladesh and Global Studies",
 }
+# Books held back until a reader has checked them: not in the list, and a line under the class says so. Empty it when they are out.
+HELD = set("islamic-studies hindu-religion-studies buddhist-religion-studies christian-religion-studies".split())
+HELD_NOTE = ("ধর্ম শিক্ষার বইগুলো এখনো নেই।", "The religion books are not here yet.")
 # Books of an older year that the newer shelf does not have yet: the note is written from the two lists.
 NEWER, OLDER = "class-09-10-2027", "class-09-10"
 
@@ -31,6 +34,8 @@ for c in catalog["classes"]:
     for b in c["books"]:
         if b["subject"] not in grouped:
             sys.exit("no group for the book " + b["subject"])
+        if b["subject"] in HELD:
+            continue
         v = b["versions"][0]
         with zipfile.ZipFile(os.path.join(root, v["text"]["url"])) as z:
             pack = json.loads(z.read("text.json").decode("utf-8"))
@@ -51,6 +56,10 @@ if NEWER in by and OLDER in by:
             "bn": "২০২৭ সালের এই বইগুলো এখনো নেই: " + ", ".join("“" + b["bn"] + "”" for b in gone) + "। ২০২৬ সালের বইয়ের তালিকায় পাবে।",
             "en": "Not here yet for 2027: " + ", ".join("“" + b["en"] + "”" for b in gone) + ". You'll find them in the 2026 list.",
         }
+for c in classes:
+    if HELD and c["id"] in (NEWER, OLDER):
+        note = c["note"] or {"bn": "", "en": ""}
+        c["note"] = {"bn": (note["bn"] + " " + HELD_NOTE[0]).strip(), "en": (note["en"] + " " + HELD_NOTE[1]).strip()}
 data = {"classes": classes, "groups": [{"bn": g[0], "en": g[1], "ids": g[2].split()} for g in GROUPS], "sums": SUMS}
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "books-data.js")
 text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
