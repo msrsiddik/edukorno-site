@@ -5,7 +5,6 @@
   const WORDS = {
     pages: { bn: ["পুরো বই পড়া", "ছাপা বইয়ের সব পাতা ফোনেই, আঙুল দিয়ে বড় করে পড়া যায়।"], en: ["Read the whole book", "Every printed page on your phone. Pinch to make it bigger."] },
     search: { bn: ["বইয়ে সার্চ", "একটা শব্দ বা প্রশ্ন লেখো, বইয়ের কোথায় আছে দেখিয়ে দেবে।"], en: ["Search the book", "Type a word or a question and see where it is in the book."] },
-    points: { bn: ["মূল কথা", "লম্বা পড়া থেকে শুধু দরকারি লাইনগুলো।"], en: ["Key points", "Just the lines that matter from a long lesson."] },
     sums: { bn: ["অঙ্ক অনুশীলন", "নতুন নতুন সংখ্যা দিয়ে অঙ্ক। এখন ৯ম–১০ম-এর গণিত বইয়ে আছে।"], en: ["Math practice", "Sums with new numbers every time. For now in the class 9–10 Mathematics book."] },
     recite: { bn: ["মুখস্থ বলা", "কবিতা বা সংজ্ঞা না দেখে বলো। কোন শব্দ বাদ পড়ল, দেখিয়ে দেবে।"], en: ["Recite check", "Say a poem or a definition from memory and see which words you missed."] },
     routine: { bn: ["পড়ার রুটিন", "কোন দিন কী পড়বে লিখে রাখো, হয়ে গেলে টিক দাও।"], en: ["Study planner", "Write down what to study on which day, and tick it when done."] },

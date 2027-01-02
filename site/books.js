@@ -5,12 +5,12 @@
   const T = {
     bn: { skip: "মূল লেখায় যাও", menu: "মেনু", classes: "শ্রেণি ও সাল", navFeatures: "যা পারবে", navPhones: "কেমন ফোন", navBooks: "বই", navPrice: "দাম", navSchool: "স্কুল", navFaq: "প্রশ্ন",
       docTitle: "কোন বইয়ে কী আছে · EduKorno", title: "কোন বইয়ে কী আছে", lead: "সব বইয়ে সব সুবিধা নেই। তোমার বইয়ে কোনগুলো আছে, এখানে দেখে নাও।", find: "বইয়ের নাম লেখো",
-      cBook: "বই", pages: "পুরো বই পড়া", search: "বইয়ে সার্চ", points: "মূল কথা", sums: "অঙ্ক অনুশীলন", none: "মূল কথা নেই",
+      cBook: "বই", pages: "পুরো বই পড়া", search: "বইয়ে সার্চ", sums: "অঙ্ক অনুশীলন", none: "অঙ্ক অনুশীলন নেই",
       size: (p, l) => `${p} পৃষ্ঠা, ${l}টি পাঠ`, contents: "সূচি", rest: (n) => `বাকি ${n}টি দেখো`, count: (n) => `${n}টি বই`, empty: (q) => `এই তালিকায় “${q}” নামে কোনো বই নেই। অন্য শ্রেণিটাও দেখো।`,
       home: "মূল পাতা", privacy: "গোপনীয়তা", terms: "ব্যবহারের শর্ত", dark: "ডার্ক মোড", light: "লাইট মোড" },
     en: { skip: "Skip to content", menu: "Menu", classes: "Class and year", navFeatures: "Features", navPhones: "Phones", navBooks: "Books", navPrice: "Price", navSchool: "Schools", navFaq: "FAQ",
       docTitle: "What each book has · EduKorno", title: "What each book has", lead: "Not every book has everything. See what yours has.", find: "Type a book's name",
-      cBook: "Book", pages: "Read the whole book", search: "Search the book", points: "Key points", sums: "Math practice", none: "No key points",
+      cBook: "Book", pages: "Read the whole book", search: "Search the book", sums: "Math practice", none: "No math practice",
       size: (p, l) => `${p} pages, ${l} lessons`, contents: "Contents", rest: (n) => `Show ${n} more`, count: (n) => `${n} books`, empty: (q) => `No book called “${q}” in this list. Try the other classes too.`,
       home: "Home", privacy: "Privacy", terms: "Terms", dark: "Dark colours", light: "Light colours" },
   };
@@ -27,8 +27,7 @@
 
   function row(b) {
     const t = T[lang], many = b.ch.length > 12;
-    const tools = !b.math ? yes(t.points)
-      : b.sums ? `<span class="f sum">${ic("math")}<button type="button" class="term" data-term="sums" aria-expanded="false">${t.sums}</button></span>` : `<span class="f none">${t.none}</span>`;
+    const tools = b.sums ? yes(t.sums) : `<span class="f no"><span class="sr-only">${t.none}</span></span>`;
     const chs = b.ch.map(([n, name], i) => `<li${many && i > 9 ? " hidden" : ""}><i>${num(i + 1)}.</i><span><span lang="${/[\u0980-\u09FF]/.test(name) ? "bn" : "en"}">${esc(name)}</span>${b.sums && sums.includes(n) ? ` <mark>${t.sums}</mark>` : ""}</span></li>`).join("");
     return `<details class="bk" data-id="${b.id}"><summary><div class="row"><span class="name">${esc(b[lang])}</span>${yes(t.pages)}${yes(t.search)}${tools}${ic("chev", "chev")}</div></summary>
 <div class="more"><p class="size">${t.size(num(b.pages), num(b.lessons))}</p><div><h3>${t.contents}</h3><ol class="chs">${chs}</ol>${many ? `<button class="allch" type="button">${t.rest(num(b.ch.length - 10))}</button>` : ""}</div></div></details>`;
